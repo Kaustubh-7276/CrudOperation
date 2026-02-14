@@ -1,0 +1,92 @@
+﻿@model IEnumerable<CrudOperation.Models.AuditLog>
+
+@{
+    ViewBag.Title = "Audit Logs";
+}
+
+<h2>Audit Logs</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<form method="get" class="row mb-3">
+    <div class="col-md-3">
+        <select name="tableName" class="form-control">
+            <option value="">-- All Tables --</option>
+            @foreach (var t in (IEnumerable<string>)ViewBag.Tables)
+            {
+                <option value="@t" @(ViewBag.SelectedTable == t ? "selected" : "")>@t</option>
+            }
+        </select>
+    </div>
+
+    <div class="col-md-3">
+        <input type="text" name="fieldName" value="@ViewBag.FieldName" class="form-control" placeholder="Search Field Name" />
+    </div>
+
+    <div class="col-md-2">
+        <input type="date" name="fromDate" value="@ViewBag.FromDate" class="form-control" />
+    </div>
+
+    <div class="col-md-2">
+        <input type="date" name="toDate" value="@ViewBag.ToDate" class="form-control" />
+    </div>
+
+    <div class="col-md-2">
+        <button class="btn btn-primary w-100">Filter</button>
+    </div>
+</form>
+
+<p>
+    <a class="btn btn-success"
+       href="@Url.Action("ExportCsv", "Audit", new {
+           tableName = ViewBag.SelectedTable,
+           fieldName = ViewBag.FieldName,
+           fromDate = ViewBag.FromDate,
+           toDate = ViewBag.ToDate
+       })">
+        Export to CSV
+    </a>
+</p>
+
+<table class="table table-bordered table-striped table-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>Table</th>
+            <th>Field</th>
+            <th>Old Value</th>
+            <th>New Value</th>
+            <th>Changed At</th>
+            <th>Changed By</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var log in Model)
+            {
+                <tr>
+                    <td>@log.TableName</td>
+                    <td>@log.FieldName</td>
+                    <td class="text-break">@log.OldValue</td>
+                    <td class="text-break">@log.NewValue</td>
+                    <td>@log.ChangedAt.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                    <td>@(log.ChangedBy ?? 0)</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="6" class="text-center text-muted">No audit logs found.</td>
+            </tr>
+        }
+    </tbody>
+</table>

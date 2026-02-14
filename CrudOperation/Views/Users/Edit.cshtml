@@ -1,0 +1,19 @@
+﻿@model CrudOperation.Models.User
+
+<h2>Edit User</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(x => x.Id)
+
+    <input name="username" value="@Model.Username" class="form-control mb-2" />
+    <input name="newPassword" type="password" class="form-control mb-2" placeholder="New Password (optional)" />
+
+    <button class="btn btn-success">Update</button>
+
+    if (ViewBag.Error != null)
+    {
+        <div class="text-danger mt-2">@ViewBag.Error</div>
+    }
+}

@@ -1,0 +1,53 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+}
+
+<h2>Business Dashboard</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+<form method="get" class="row mb-3">
+    <div class="col-md-3">
+        <input type="date" name="fromDate" value="@ViewBag.FromDate" class="form-control" />
+    </div>
+    <div class="col-md-3">
+        <input type="date" name="toDate" value="@ViewBag.ToDate" class="form-control" />
+    </div>
+    <div class="col-md-3">
+        <button class="btn btn-primary">Filter</button>
+        <a class="btn btn-success"
+           href="@Url.Action("ExportCsv","Dashboard", new { fromDate = ViewBag.FromDate, toDate = ViewBag.ToDate })">
+            Export CSV
+        </a>
+    </div>
+</form>
+
+<div id="chartData"
+     data-account-labels='@Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.AccountLabels ?? new string[0]))'
+     data-account-credits='@Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.AccountCredits ?? new decimal[0]))'
+     data-account-debits='@Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.AccountDebits ?? new decimal[0]))'
+     data-month-labels='@Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.MonthLabels ?? new string[0]))'
+     data-month-credits='@Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.MonthCredits ?? new decimal[0]))'
+     data-month-debits='@Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.MonthDebits ?? new decimal[0]))'
+     data-total-credit="@ViewBag.TotalCredit"
+     data-total-debit="@ViewBag.TotalDebit">
+</div>
+
+<h4>Account-wise Credit vs Debit</h4>
+<canvas id="byAccountChart" height="120"></canvas>
+
+<h4 class="mt-4">Monthly Trend</h4>
+<canvas id="monthlyChart" height="120"></canvas>
+
+<h4 class="mt-4">Overall Credit vs Debit Ratio</h4>
+<canvas id="pieChart" height="120"></canvas>
+
+<small class="text-muted">Auto-refreshes every 60 seconds</small>
+
+@section scripts {
+    <script src="~/Scripts/chart.min.js"></script>
+    <script src="~/Scripts/dashboard.js"></script>
+}

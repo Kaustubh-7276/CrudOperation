@@ -1,0 +1,14 @@
+﻿@model CrudOperation.Models.User
+
+<h2>Delete User</h2>
+
+<p>Are you sure you want to delete <b>@Model.Username</b>?</p>
+
+@using (Html.BeginForm("Delete", "Users", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.Hidden("id", Model.Id)
+
+    <button class="btn btn-danger">Confirm Delete</button>
+    <a class="btn btn-secondary" href="@Url.Action("Index")">Cancel</a>
+}

@@ -1,0 +1,63 @@
+﻿@model IEnumerable<CrudOperation.Models.Entry>
+
+@{
+    ViewBag.Title = "Entries";
+}
+
+<h2>Entries</h2>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.Error
+    </div>
+}
+
+<p>
+    <a class="btn btn-primary" href="@Url.Action("Create", "Entries")">Add Entry</a>
+</p>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Account</th>
+            <th>Narration</th>
+            <th>Currency</th>
+            <th>Credit</th>
+            <th>Debit</th>
+            <th style="width:160px;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var e in Model)
+            {
+                <tr>
+                    <td>@e.Account</td>
+                    <td>@e.Narration</td>
+                    <td>@e.Currency</td>
+                    <td>@(e.Credit ?? 0)</td>
+                    <td>@(e.Debit ?? 0)</td>
+                    <td>
+                        <a class="btn btn-sm btn-warning" href="@Url.Action("Edit", "Entries", new { id = e.Id })">Edit</a>
+                        <a class="btn btn-sm btn-danger" href="@Url.Action("Delete", "Entries", new { id = e.Id })">Delete</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="6" class="text-center text-muted">No entries found.</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,119 @@
+﻿@using CrudOperation.Helpers
+@{
+    ViewBag.Title = "Home";
+}
+
+<div class="container-fluid p-0">
+    <!-- Hero Section -->
+    <div class="py-5" style="background: linear-gradient(135deg, #0f172a, #1e3a8a);">
+        <div class="container py-5 text-center">
+            <h1 class="display-5 fw-bold text-white">CrudOperation – Financial Records Platform</h1>
+            <p class="lead mt-3 text-light">
+                A modern web application to manage financial entries, users, and business insights through interactive dashboards.
+            </p>
+
+            <div class="d-flex justify-content-center gap-2 mt-4">
+                <a href="/Dashboard" class="btn btn-light btn-lg">Dashboard</a>
+                <a href="/Entries" class="btn btn-outline-light btn-lg">Manage Entries</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="container py-5">
+        <div class="row text-center mb-4">
+            <div class="col">
+                <h2 class="fw-bold">Application Modules</h2>
+                <p class="text-muted">Quick access to core areas</p>
+            </div>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+
+            <div class="col">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body">
+                        <h5 class="card-title">📒 Entry Management</h5>
+                        <p class="card-text text-muted">
+                            Create, update, and manage financial records with credit and debit tracking per account.
+                        </p>
+                        <a href="/Entries" class="btn btn-sm btn-outline-primary">Open Entries</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body">
+                        <h5 class="card-title">📊 Business Dashboard</h5>
+                        <p class="card-text text-muted">
+                            View account-wise comparison, monthly trends, and overall financial summaries.
+                        </p>
+                        <a href="/Dashboard" class="btn btn-sm btn-outline-primary">Open Dashboard</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body">
+                        <h5 class="card-title">📝 Audit Logs</h5>
+                        <p class="card-text text-muted">
+                            Review change history for updates and deletions across records.
+                        </p>
+                        <a href="/Audit" class="btn btn-sm btn-outline-primary">View Logs</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin-only -->
+            @if (AuthHelper.GetRole() == "Admin")
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <h5 class="card-title">👤 User Management</h5>
+                            <p class="card-text text-muted">
+                                Manage application users and access permissions.
+                            </p>
+                            <a href="/Users" class="btn btn-sm btn-outline-primary">Manage Users</a>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <div class="col">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body">
+                        <h5 class="card-title">📤 Reports & Export</h5>
+                        <p class="card-text text-muted">
+                            Export dashboard summaries for reporting and offline analysis.
+                        </p>
+                        <a href="/Dashboard" class="btn btn-sm btn-outline-primary">Export Reports</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body">
+                        <h5 class="card-title">⚡ Modern UI</h5>
+                        <p class="card-text text-muted">
+                            Responsive layout with clean visuals and interactive components.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="bg-light py-4">
+        <div class="container text-center">
+            <p class="mb-0 text-muted">
+                Built using ASP.NET MVC, Entity Framework, SQL Server, and modern UI components.
+            </p>
+        </div>
+    </div>
+</div>

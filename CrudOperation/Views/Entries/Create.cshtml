@@ -1,0 +1,21 @@
+﻿@model CrudOperation.Models.Entry
+
+<h2>Create Entry</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <input name="Account" class="form-control mb-2" placeholder="Account" />
+    <input name="Narration" class="form-control mb-2" placeholder="Narration" />
+    <input name="Currency" class="form-control mb-2" placeholder="Currency" />
+    <input name="Credit" type="number" step="0.01" class="form-control mb-2" placeholder="Credit" />
+    <input name="Debit" type="number" step="0.01" class="form-control mb-2" placeholder="Debit" />
+
+    <button class="btn btn-success">Save</button>
+
+    if (ViewBag.Error != null)
+    {
+        <div class="text-danger mt-2">@ViewBag.Error</div>
+    }
+}
